@@ -1,0 +1,15 @@
+{
+  "name": "agent-progress",
+  "description": "Progress bars and ETAs for background AI agents.",
+  "owner": {
+    "name": "Lucas Aversari",
+    "url": "https://github.com/laversari"
+  },
+  "plugins": [
+    {
+      "name": "agent-progress",
+      "source": "./",
+      "description": "Progress bars and ETAs on Claude Code background agent rows, plus an Agent Skill and a terminal viewer."
+    }
+  ]
+}

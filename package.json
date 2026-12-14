@@ -1,0 +1,14 @@
+{
+  "name": "agent-progress",
+  "version": "0.1.0",
+  "description": "Progress bars and ETAs for background AI agents (Claude Code, Copilot, Codex, Cursor, Gemini CLI).",
+  "bin": { "agent-progress": "cli/agent-progress.js" },
+  "files": ["cli/agent-progress.js", "skills", "README.md", "LICENSE"],
+  "scripts": { "test": "node --test cli/agent-progress.test.js" },
+  "engines": { "node": ">=18" },
+  "repository": { "type": "git", "url": "git+https://github.com/laversari/agent-progress.git" },
+  "homepage": "https://github.com/laversari/agent-progress#readme",
+  "keywords": ["ai-agents", "claude-code", "copilot", "codex", "agent-skills", "progress-bar", "eta"],
+  "author": "Lucas Aversari (https://github.com/laversari)",
+  "license": "MIT"
+}
