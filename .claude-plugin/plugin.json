@@ -1,18 +1,34 @@
 {
   "name": "agent-progress",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Progress bars and ETAs for background AI agents: a Claude Code mod that labels each agent row, an Agent Skill that teaches any agent to report progress, and a terminal viewer.",
-  "author": { "name": "Lucas Aversari", "url": "https://github.com/laversari" },
+  "author": {
+    "name": "Lucas Aversari",
+    "url": "https://github.com/laversari"
+  },
   "homepage": "https://github.com/laversari/agent-progress",
   "repository": "https://github.com/laversari/agent-progress",
   "license": "MIT",
-  "keywords": ["claude-code", "agents", "progress", "eta", "subagents", "agent-skills"],
+  "keywords": [
+    "claude-code",
+    "agents",
+    "progress",
+    "eta",
+    "subagents",
+    "agent-skills"
+  ],
   "userConfig": {
     "progressDir": {
       "type": "string",
       "title": "Progress folder",
       "description": "Folder with the progress JSON files. Leave empty to read ~/.agent-progress and ~/.claude/agent-progress.",
       "default": ""
+    },
+    "autoBrief": {
+      "type": "boolean",
+      "title": "Brief background agents",
+      "description": "Append a short progress-reporting instruction to every background agent's prompt, so each row gets a bar without asking.",
+      "default": true
     }
   }
 }

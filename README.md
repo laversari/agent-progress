@@ -64,6 +64,8 @@ claude plugin install agent-progress@agent-progress
 
 The plugin ships the mod and the skill. To use another folder, set the plugin option `progressDir` in `/plugin` or define `AGENT_PROGRESS_DIR`.
 
+**On by default.** Once installed, every background agent gets a progress bar with no extra briefing: the mod appends a short instruction to each background agent's prompt, naming the exact progress file for its description. Agents skip it for short tasks. To turn it off, set the plugin option `autoBrief` to false in `/plugin`; the bar still shows for agents you brief yourself.
+
 Skill only (no row bar): copy `skills/agent-progress` to `~/.claude/skills/agent-progress` (personal) or `.claude/skills/agent-progress` (project).
 
 When you brief a background agent, tell it the task description it runs under, or point it at the skill:
@@ -139,3 +141,5 @@ claude plugin test .              # mod tests against the Claude Code engine
 - O **visualizador de terminal** (`npx github:laversari/agent-progress`) mostra todos os arquivos de progresso, para agentes sem essa interface.
 
 Instalação no Claude Code: `/plugin marketplace add laversari/agent-progress` e depois `/plugin install agent-progress@agent-progress`.
+
+Depois de instalado, todo agente em segundo plano recebe a instrução de reportar progresso, sem precisar pedir. Para desligar, use a opção `autoBrief` em `/plugin`.

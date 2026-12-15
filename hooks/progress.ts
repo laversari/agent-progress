@@ -62,3 +62,13 @@ export const folders = (home: string | undefined, configured: string | undefined
   const base = home.replace(/\\/g, '/').replace(/\/+$/, '')
   return [`${base}/.agent-progress`, `${base}/.claude/agent-progress`]
 }
+
+export const MARKER = 'agent-progress:'
+
+export const brief = (prompt: string, file: string): string => {
+  if (prompt.includes(MARKER) || prompt.includes(file)) return prompt
+  return `${prompt}
+
+---
+${MARKER} you run in the background. If this task has more than 3 steps, keep ${file} updated as JSON {"total": N, "done": n, "step": "<short text, max 30 chars, in the user's language>", "startedAt": "<ISO time>", "updatedAt": "<ISO time>"}. Write it right after you plan (done 0), after each finished step, and at the end (done = total, step "done"). Write the whole file each time, create the folder if missing, and never put secrets in it. Skip this for short tasks.`
+}

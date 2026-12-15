@@ -1,6 +1,6 @@
 import { expect, test } from 'claude-code/testing'
 
-import { bar, duration, folders, label, parse, slug } from './progress'
+import { bar, brief, duration, folders, label, parse, slug } from './progress'
 
 test('slug lowercases, strips accents and joins with dashes', async () => {
   expect(slug('Migrar 5 serviços: lote 3')).toBe('migrar-5-servicos-lote-3')
@@ -38,4 +38,13 @@ test('folders default to the home folders or a configured one', async () => {
   expect(folders('C:\\Users\\dev', undefined)).toEqual(['C:/Users/dev/.agent-progress', 'C:/Users/dev/.claude/agent-progress'])
   expect(folders('/home/dev', ' /tmp/progress/ ')).toEqual(['/tmp/progress'])
   expect(folders(undefined, '')).toEqual([])
+})
+
+test('brief appends the progress instruction once', async () => {
+  const file = '/home/dev/.agent-progress/migrate-5-services.json'
+  const once = brief('Migrate 5 services.', file)
+  expect(once.startsWith('Migrate 5 services.')).toBe(true)
+  expect(once.includes(file)).toBe(true)
+  expect(brief(once, file)).toBe(once)
+  expect(brief(`Report to ${file}.`, file)).toBe(`Report to ${file}.`)
 })

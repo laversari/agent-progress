@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0 - 2026-12-15
+
+- Progress on by default: the Claude Code mod appends a short progress-reporting instruction to every background agent's prompt, with the exact file path for its description. Plugin option `autoBrief` (default on) turns it off.
+
 ## 0.1.0 - 2026-12-13
 
 - Claude Code mod: progress bar, `done/total`, ETA and current step on each running background agent row.

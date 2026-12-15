@@ -1,6 +1,6 @@
 {
   "name": "agent-progress",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Progress bars and ETAs for background AI agents (Claude Code, Copilot, Codex, Cursor, Gemini CLI).",
   "bin": { "agent-progress": "cli/agent-progress.js" },
   "files": ["cli/agent-progress.js", "skills", "README.md", "LICENSE"],
